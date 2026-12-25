@@ -1,25 +1,26 @@
 {
   "schema_version": 1,
   "app": "yukibri",
-  "version": "0.1.6",
-  "published_at": "2026-12-25T09:07:16Z",
+  "version": "0.1.7",
+  "published_at": "2026-12-25T10:40:52Z",
   "min_os_version": "0.8.0",
   "changelog": [
-    "管理台全量封装自定义滚动条、Portal 下拉选择、数字步进器与 SVG 密码显隐控件（零裸控件、严格 CSP）",
-    "统一 GitHub 主题圆角/色板往返同步与封装控件无障碍交互加固"
+    "修复飞牛歌单列表曲目总数统计口径（按在线曲显示开关准确返回总曲数或本地曲数）",
+    "优化手机端在线曲 ☆ 标识位置至歌名前缀，列表与播放页醒目区分且不污染底层真实元数据",
+    "新增在线曲歌词桥接补齐能力（优先复用试听歌词缓存，未命中时异步按需查询 Yuki Core 并带鉴权代次隔离与超时预算保护）"
   ],
   "assets": {
     "x86_64": {
-      "filename": "yukibri-0.1.6-x86_64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.6/yukibri-0.1.6-x86_64.fpk",
-      "sha256": "9e748e488bbfb6945b70518f3c9b1e1ff3895d05caf3dd0628cbacac70caecfd",
-      "size": 3680344
+      "filename": "yukibri-0.1.7-x86_64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.7/yukibri-0.1.7-x86_64.fpk",
+      "sha256": "19009464580a05830e0dba6a58bed2efa60d5c8438b7e2f8da71430abba21abf",
+      "size": 3692781
     },
     "aarch64": {
-      "filename": "yukibri-0.1.6-arm64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.6/yukibri-0.1.6-arm64.fpk",
-      "sha256": "1e83572c151cde71cec29028cd3a71d0edf621caf8e2ad684688a2e2c6ac6ff2",
-      "size": 3452362
+      "filename": "yukibri-0.1.7-arm64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.7/yukibri-0.1.7-arm64.fpk",
+      "sha256": "8b42a28d4d5fb6f41d286cedebc455350f087566840bca90e9dac6703738f490",
+      "size": 3463509
     }
   }
 }
