@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "app": "yukibri",
+  "version": "0.1.5",
+  "published_at": "2026-12-25T05:20:09Z",
+  "min_os_version": "0.8.0",
+  "changelog": [
+    "管理台 UI 全面对齐 Yuki / RelayHub v2.4.3 视觉与无障碍交互规范（浮岛抽屉、三套主题、严格 CSP）",
+    "新增 Ed25519 + SHA-256 双重验签自动更新检查与 fnOS 原位无损 .fpk 升级闭环"
+  ],
+  "assets": {
+    "x86_64": {
+      "filename": "yukibri-0.1.5-x86_64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.5/yukibri-0.1.5-x86_64.fpk",
+      "sha256": "fae47a02e6853884a5bfba90044977d769404c4c9a2fcbe1565944ce29ce2cfe",
+      "size": 3672111
+    },
+    "aarch64": {
+      "filename": "yukibri-0.1.5-arm64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.5/yukibri-0.1.5-arm64.fpk",
+      "sha256": "4d77ca51fd7fbcdedb08ef6d6b9201db6bf175b65e9cd1e418c5655d2b3cb47b",
+      "size": 3443507
+    }
+  }
+}
