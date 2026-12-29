@@ -1,26 +1,27 @@
 {
   "schema_version": 1,
   "app": "yukibri",
-  "version": "0.1.9",
-  "published_at": "2026-12-29T01:23:06Z",
+  "version": "0.1.10",
+  "published_at": "2026-12-29T04:03:45Z",
   "min_os_version": "0.8.0",
   "changelog": [
-    "对齐飞牛官方 trim.music 转码与 HLS 协议：拆分为精确路由，纯虚拟曲目返回官方标准失败态（data.status=failed）替代伪造直链响应，解决歌单第 2 首起连续跳过问题",
-    "支持 fnos_local_first 命中本地无损曲目时的 /track/transcode、/heartbeat、/quit 与 /track/hls/:guid/:filename 端到端映射透传与播放列表重写，并加入路径穿越防护与 LRU/TTL 隔离",
-    "修复 POST /music/api/v1/event/report 嵌套事件体拆分（YKB-897-P2-01）：采用有界递归拆分虚拟与官方事件，仅 track_play 记录播放历史，彻底消除上游未知 GUID 报错"
+    "根治飞牛音乐在转码音质模式下播放连跳（YKB-914-P0-01）：从会话指纹与身份缓存键彻底剔除逐请求动态防重放头 Authx（保留上游原样透传），恢复 fnos_local_first 命中曲目的 transcode -> hls -> quit 与缓存命中",
+    "新增受控进程外 ffmpeg fMP4 HLS 兜底转码（YKB-914-P0-02）：未命中 fnos_local_first 的虚拟/未索引曲目先鉴权后经 stdin 管道喂流实时封装 fMP4 HLS（零 argv 凭据泄漏、无 shell、0700+O_NOFOLLOW、并发上限 4+429、quit/reaper/Drop 自动清理），同时保持 fnos_local_first 命中 100% 透传原生 trim.music",
+    "修复音频长流超时截断与上游异常保护（YKB-914-R1-P1-01 / P2-01）：分离连接/首响应头/逐块空闲超时并检测 Content-Length 截断，上游读错即时终止编码并失效不完整播放列表，首片就绪前取消即时回收会话与临时目录",
+    "增强 fnos_local_first 多歌手子集匹配并收口 YKB-900-P2-01（events[] 仅 track_play 记账）与 YKB-900-P2-02（直连 route_locks 与 transcode_routes 解耦）"
   ],
   "assets": {
     "x86_64": {
-      "filename": "yukibri-0.1.9-x86_64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.9/yukibri-0.1.9-x86_64.fpk",
-      "sha256": "4636d281f6b9aa531d0c9355165b4950fefc6a6edcdcb2947e5587ec802f4d1f",
-      "size": 3712222
+      "filename": "yukibri-0.1.10-x86_64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.10/yukibri-0.1.10-x86_64.fpk",
+      "sha256": "97325083a9650fd63ef92a8003a97f5aae9f4b617f5431d9a76a3ddd1480ad2f",
+      "size": 3766053
     },
     "aarch64": {
-      "filename": "yukibri-0.1.9-arm64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.9/yukibri-0.1.9-arm64.fpk",
-      "sha256": "26dd7bf379610560b2e73c77dd1900719bbf1a2d3d49f793a65dac31e3953712",
-      "size": 3479992
+      "filename": "yukibri-0.1.10-arm64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.10/yukibri-0.1.10-arm64.fpk",
+      "sha256": "999b45ba9544a2031d17e2e5dab784abdb872ebf1df55c6a4cfc8c7cd159b1ef",
+      "size": 3533868
     }
   }
 }
