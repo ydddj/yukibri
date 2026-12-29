@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "app": "yukibri",
-  "version": "0.1.8",
-  "published_at": "2026-12-25T12:09:42Z",
+  "version": "0.1.9",
+  "published_at": "2026-12-29T01:23:06Z",
   "min_os_version": "0.8.0",
   "changelog": [
-    "强化构建与验包安全防呆：scripts/build-fpk.sh 与 scripts/verify-fpk.py 强制校验编译期 Ed25519 自更新公钥注入，杜绝缺失或非法公钥误发版",
-    "新增 yukibri build-info 只读自检子命令并完善 UpdateManager fail-closed 校验，全面恢复内置 Ed25519 在线自更新通道",
-    "完整包含 v0.1.7 飞牛端歌单曲目总数、在线曲前缀 ☆ 标识与在线曲歌词桥接补齐修复"
+    "对齐飞牛官方 trim.music 转码与 HLS 协议：拆分为精确路由，纯虚拟曲目返回官方标准失败态（data.status=failed）替代伪造直链响应，解决歌单第 2 首起连续跳过问题",
+    "支持 fnos_local_first 命中本地无损曲目时的 /track/transcode、/heartbeat、/quit 与 /track/hls/:guid/:filename 端到端映射透传与播放列表重写，并加入路径穿越防护与 LRU/TTL 隔离",
+    "修复 POST /music/api/v1/event/report 嵌套事件体拆分（YKB-897-P2-01）：采用有界递归拆分虚拟与官方事件，仅 track_play 记录播放历史，彻底消除上游未知 GUID 报错"
   ],
   "assets": {
     "x86_64": {
-      "filename": "yukibri-0.1.8-x86_64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.8/yukibri-0.1.8-x86_64.fpk",
-      "sha256": "afe1635110436341c24738b6f4b06a721b4ff01f3f5c9a5e51afc004ea00386e",
-      "size": 3694127
+      "filename": "yukibri-0.1.9-x86_64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.9/yukibri-0.1.9-x86_64.fpk",
+      "sha256": "4636d281f6b9aa531d0c9355165b4950fefc6a6edcdcb2947e5587ec802f4d1f",
+      "size": 3712222
     },
     "aarch64": {
-      "filename": "yukibri-0.1.8-arm64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.8/yukibri-0.1.8-arm64.fpk",
-      "sha256": "0121e2c5cea4d106249923c63f457adeb7e011be1b6639ed49129a0a0277b3f4",
-      "size": 3466781
+      "filename": "yukibri-0.1.9-arm64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.9/yukibri-0.1.9-arm64.fpk",
+      "sha256": "26dd7bf379610560b2e73c77dd1900719bbf1a2d3d49f793a65dac31e3953712",
+      "size": 3479992
     }
   }
 }
