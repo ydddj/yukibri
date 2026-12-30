@@ -40,8 +40,8 @@ node tests/ui_regression.mjs
 YUKIBRI_BUILD_UPDATE_PUBLIC_KEY_B64="<32字节Ed25519公钥Base64>" scripts/build-fpk.sh --arch all
 
 # 验包与校验和核对
-python3 scripts/verify-fpk.py dist/yukibri-0.1.11-x86_64.fpk --exec-smoke --require-update-pubkey "<32字节Ed25519公钥Base64>"
-python3 scripts/verify-fpk.py dist/yukibri-0.1.11-arm64.fpk --require-update-pubkey "<32字节Ed25519公钥Base64>"
+python3 scripts/verify-fpk.py dist/yukibri-0.1.12-x86_64.fpk --exec-smoke --require-update-pubkey "<32字节Ed25519公钥Base64>"
+python3 scripts/verify-fpk.py dist/yukibri-0.1.12-arm64.fpk --require-update-pubkey "<32字节Ed25519公钥Base64>"
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 

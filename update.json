@@ -1,26 +1,27 @@
 {
   "schema_version": 1,
   "app": "yukibri",
-  "version": "0.1.11",
-  "published_at": "2026-12-30T01:26:39Z",
+  "version": "0.1.12",
+  "published_at": "2026-12-30T03:44:32Z",
   "min_os_version": "0.8.0",
   "changelog": [
-    "诊断日志升级为独立居中弹窗：主页面底部卡片保持精简，后台环形日志缓冲扩容至 200 条，弹窗支持首屏 20 条滚动展示、「加载更多」分页加载、单行展开复制与自定义二次确认清除（POST /api/diagnostics/clear），并加入单调请求序号防并发刷新旧响应回写",
-    "修复「更新任务进行中（空闲就绪）」横幅卡死问题：后端检查更新先释放 in_flight 守卫再返回状态，前端以真实升级阶段白名单严格隔离轻量检查轮询与原位升级重连轮询，并在回到空闲/延迟状态时即时收敛",
-    "修复原位升级回滚打包因运行态 socket 软链失败问题：pack_dir_recursive 扫描 target/ 时精准跳过 target/yukibri.sock，继续严格拒绝其他符号链接逃逸风险（注：旧版 v0.1.8 实例需先手工覆盖安装一次 .fpk 升至 v0.1.11，后续在线升级即可彻底免受此问题影响）"
+    "搜索相关性分级重排与跨源同曲去重：覆盖单曲、歌手、专辑、歌单四路搜索与搜索建议，按精确/前缀/包含相关性排序，并按 ISRC 与规范化指纹去除跨源重复条目，支持异常首窗降级恢复与稳定分页计数",
+    "默认开启空闲自动更新（auto_idle）并收口慢速检查轮询：新装及未显式配置自动更新模式的实例默认在空闲低负载窗口自动静默升级；持锁待停服窗口支持管理员切回 manual 即时撤回，前端慢速检查超时后提供明确刷新收口",
+    "收藏与播放记录异步同步回 Yuki Core：针对已映射稳定 recording_id 的曲目，以有界异步队列单调代次隔离并同步至 Yuki Core（支持多用户隔离、单用户自动绑定、第二用户出现 fail-closed 保护及非幂等播放零重试防重复计数）",
+    "诊断弹窗新增脱敏摘要一键复制（含纯 URL #fragment 凭据清理）与 entity_map 超期未引用在线临时实体温和自动清理，长期运行不膨胀"
   ],
   "assets": {
     "x86_64": {
-      "filename": "yukibri-0.1.11-x86_64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.11/yukibri-0.1.11-x86_64.fpk",
-      "sha256": "13c7fc70766f6fdad46e6b864bf8a0cc897973480aaf00674d98937cb7112d9a",
-      "size": 3772855
+      "filename": "yukibri-0.1.12-x86_64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.12/yukibri-0.1.12-x86_64.fpk",
+      "sha256": "b16d5dd93cc4f0ab298aea14bd35a395df8cd80ed39c17d2caee97136bd871ca",
+      "size": 3850634
     },
     "aarch64": {
-      "filename": "yukibri-0.1.11-arm64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.11/yukibri-0.1.11-arm64.fpk",
-      "sha256": "a08a7e82f732aad1d27a59e3a636f837408f9a8273fdc2a775319f833251dd34",
-      "size": 3538033
+      "filename": "yukibri-0.1.12-arm64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.12/yukibri-0.1.12-arm64.fpk",
+      "sha256": "d40e4483a1df9a54202398ec7d69cb1ac8bd6b0ab7aca1f519600e7d76ec6ac9",
+      "size": 3609208
     }
   }
 }
