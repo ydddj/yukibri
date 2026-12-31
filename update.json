@@ -1,27 +1,26 @@
 {
   "schema_version": 1,
   "app": "yukibri",
-  "version": "0.1.12",
-  "published_at": "2026-12-30T03:44:32Z",
+  "version": "0.1.13",
+  "published_at": "2026-12-31T01:05:58Z",
   "min_os_version": "0.8.0",
   "changelog": [
-    "搜索相关性分级重排与跨源同曲去重：覆盖单曲、歌手、专辑、歌单四路搜索与搜索建议，按精确/前缀/包含相关性排序，并按 ISRC 与规范化指纹去除跨源重复条目，支持异常首窗降级恢复与稳定分页计数",
-    "默认开启空闲自动更新（auto_idle）并收口慢速检查轮询：新装及未显式配置自动更新模式的实例默认在空闲低负载窗口自动静默升级；持锁待停服窗口支持管理员切回 manual 即时撤回，前端慢速检查超时后提供明确刷新收口",
-    "收藏与播放记录异步同步回 Yuki Core：针对已映射稳定 recording_id 的曲目，以有界异步队列单调代次隔离并同步至 Yuki Core（支持多用户隔离、单用户自动绑定、第二用户出现 fail-closed 保护及非幂等播放零重试防重复计数）",
-    "诊断弹窗新增脱敏摘要一键复制（含纯 URL #fragment 凭据清理）与 entity_map 超期未引用在线临时实体温和自动清理，长期运行不膨胀"
+    "虚拟轨预览、上游拉流与 HLS 转码失败新增脱敏 WARN 落盘日志（app.log）：记录失败阶段、耗时与预算，全部网络错误剥离请求 URL 并对路径短期预览令牌做纵深掩码，兼顾排障与零凭据泄露",
+    "分层超时预算与 Yuki Core 协同优化（零新增设置项）：由既有 timeout_ms 自动派生预览解析（30s）、响应头（15s）、逐块空闲（15s）与动态 HLS 首片就绪（5~15s 热生效）预算，并在密码模式预览链路共享总截止时间",
+    "单曲 GET 首块前遇到异常 0 字节空流显式返回 502 并记录脱敏告警（保留 HEAD 正常行为），避免静音误报"
   ],
   "assets": {
     "x86_64": {
-      "filename": "yukibri-0.1.12-x86_64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.12/yukibri-0.1.12-x86_64.fpk",
-      "sha256": "b16d5dd93cc4f0ab298aea14bd35a395df8cd80ed39c17d2caee97136bd871ca",
-      "size": 3850634
+      "filename": "yukibri-0.1.13-x86_64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.13/yukibri-0.1.13-x86_64.fpk",
+      "sha256": "f58eb84ec0b8a1df62a6a3110f1895aa76f023c32edc95d82c459bdf6134ff99",
+      "size": 3868484
     },
     "aarch64": {
-      "filename": "yukibri-0.1.12-arm64.fpk",
-      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.12/yukibri-0.1.12-arm64.fpk",
-      "sha256": "d40e4483a1df9a54202398ec7d69cb1ac8bd6b0ab7aca1f519600e7d76ec6ac9",
-      "size": 3609208
+      "filename": "yukibri-0.1.13-arm64.fpk",
+      "url": "https://github.com/ydddj/yukibri/releases/download/v0.1.13/yukibri-0.1.13-arm64.fpk",
+      "sha256": "fe460ed5cf930e539a3d06b9bb62f821a5ffce7324e666fc26ff538483904906",
+      "size": 3625389
     }
   }
 }
